@@ -57,6 +57,8 @@ jobs:
           git update-index --chmod=+x gradlew
           git commit -m "Tidy project folders"
           git push
+      - name: Unzip update
+        run: unzip -o Spin-v2.zip && cp -r Spin/. .
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
